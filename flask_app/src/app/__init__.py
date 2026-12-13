@@ -11,7 +11,7 @@ def create_app(config_class=Config):
     db.init_app(app)
     
     # Внедряем клиент ML API
-    app.ml_client = FastAPIClient(base_url="http://127.0.0.1:8000")
+    app.ml_client = FastAPIClient(base_url="http://fastapi:8000")
     
     app.register_blueprint(web_bp)
     

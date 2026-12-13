@@ -2,6 +2,17 @@
 {% block content %}
 <h2>Оценка кредита</h2>
 <form method="POST">
+    {% if form.errors %}
+        <div class="alert alert-danger">
+            <ul>
+            {% for field, errors in form.errors.items() %}
+                {% for error in errors %}
+                    <li>{{ field }}: {{ error }}</li>
+                {% endfor %}
+            {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
     {{ form.hidden_tag() }}
     <div class="mb-3">{{ form.age.label }} {{ form.age(class="form-control") }}</div>
     <div class="mb-3">{{ form.income.label }} {{ form.income(class="form-control") }}</div>
@@ -12,10 +23,12 @@
     <div class="mb-3">{{ form.monthly_payment.label }} {{ form.monthly_payment(class="form-control") }}</div>
     <button type="submit" class="btn btn-primary">Оценить</button>
 </form>
+
 {% if result %}
 <div class="alert alert-info mt-4">
     <h4>Результат:</h4>
     <p>{{ result.message }}</p>
+    <p><strong>Вероятность возврата:</strong> {{ (result.probability * 100) | round(1) }}%</p>
 </div>
 {% endif %}
 {% endblock %}

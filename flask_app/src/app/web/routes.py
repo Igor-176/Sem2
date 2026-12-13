@@ -53,8 +53,10 @@ def logout():
 def predict():
     if not session.get('user_id'):
         return redirect(url_for('web.login'))
+    
     form = PredictForm()
     result = None
+    
     if form.validate_on_submit():
         _, pred_service = get_services()
         data = {
@@ -67,14 +69,22 @@ def predict():
             result = pred_service.make_prediction(session['user_id'], data)
         except Exception as e:
             flash(f"Ошибка ML API: {e}", 'danger')
+            
     return render_template('predict.html', form=form, result=result)
 
 @web_bp.route('/history')
 def history():
     if not session.get('user_id'):
         return redirect(url_for('web.login'))
+    
+    # Получаем сервисы
     _, pred_service = get_services()
-    # Используем репозиторий напрямую, так как у нас нет метода в сервисе для истории
+    
+    # Используем репозиторий напрямую
     pred_repo = SQLAlchemyPredictionRepository()
     records = pred_repo.get_by_user_id(session['user_id'])
+    
+    # Отладка: выводим в консоль, сколько записей нашли
+    print(f"DEBUG: Найдено {len(records)} записей для пользователя {session['user_id']}")
+    
     return render_template('history.html', history=records)
