@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>История запросов</h2>
+<table class="table">
+    <thead><tr><th>Дата</th><th>Данные</th><th>Результат</th></tr></thead>
+    <tbody>
+        {% for item in history %}
+        <tr>
+            <td>{{ item.created_at }}</td>
+            <td>{{ item.input_data }}</td>
+            <td>{{ item.prediction }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

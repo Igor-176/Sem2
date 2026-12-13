@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Оценка кредита</h2>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">{{ form.age.label }} {{ form.age(class="form-control") }}</div>
+    <div class="mb-3">{{ form.income.label }} {{ form.income(class="form-control") }}</div>
+    <div class="mb-3">{{ form.loan_amount.label }} {{ form.loan_amount(class="form-control") }}</div>
+    <div class="mb-3">{{ form.loan_term.label }} {{ form.loan_term(class="form-control") }}</div>
+    <div class="mb-3">{{ form.credit_history.label }} {{ form.credit_history(class="form-control") }}</div>
+    <div class="mb-3">{{ form.dependents.label }} {{ form.dependents(class="form-control") }}</div>
+    <div class="mb-3">{{ form.monthly_payment.label }} {{ form.monthly_payment(class="form-control") }}</div>
+    <button type="submit" class="btn btn-primary">Оценить</button>
+</form>
+{% if result %}
+<div class="alert alert-info mt-4">
+    <h4>Результат:</h4>
+    <p>{{ result.message }}</p>
+</div>
+{% endif %}
+{% endblock %}
