@@ -17,7 +17,7 @@ class PredictForm(FlaskForm):
     income = IntegerField('Доход', validators=[DataRequired()])
     loan_amount = IntegerField('Сумма кредита', validators=[DataRequired()])
     loan_term = IntegerField('Срок (мес)', validators=[DataRequired()])
-    credit_history = IntegerField('Кредитная история (1/0)', validators=[DataRequired(), NumberRange(min=0, max=1)])
+    credit_history = IntegerField('Кредитная история (1/0)', validators=[InputRequired(), NumberRange(min=0, max=1)])
     dependents = IntegerField('Иждивенцы', validators=[InputRequired()])
     monthly_payment = IntegerField('Текущие платежи', validators=[InputRequired()])
     submit = SubmitField('Оценить')
